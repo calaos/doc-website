@@ -55,7 +55,7 @@ L'interface ne manipule pas directement le JSON de l'API : la couche C++ le trad
 | `AudioModel` | Lecteurs, playlists, radios |
 | `CameraModel` | Caméras |
 | `EventLogModel` | Historique des événements |
-| `FavoritesModel`, `BookmarkModel` | Raccourcis de l'utilisateur |
+| `FavoritesModel`, `BookmarkModel` | Raccourcis de l'utilisateur. Dans la liste des favoris du mobile, chaque entrée affiche sa pièce sous le nom |
 | `CalaosWidgetModel` | Widgets configurables |
 | `UserInfoModel` | Session |
 | `WeatherInfo` | Météo |

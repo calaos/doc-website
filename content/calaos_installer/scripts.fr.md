@@ -44,6 +44,8 @@ calaos:setIOValue("output_3", true)
 
 `getIOValue` renvoie un booléen, un nombre ou du texte selon le type de l'IO. Les noms `getInputValue`, `getOutputValue` et `setOutputValue` existent aussi et font la même chose : ils datent d'anciennes versions.
 
+Sur une lumière avec température de couleur, envoyez `calaos:setIOValue("light_1", "set_ct 3000")` (en Kelvin) ou `"warm"`, `"neutral"`, `"cold"`. Voir [Température de couleur]({{% relref "hardware/light_color_temperature" %}}).
+
 ### Lire et écrire un paramètre
 
 ```lua

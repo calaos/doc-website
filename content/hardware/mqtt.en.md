@@ -164,6 +164,13 @@ Light with dimming control. Light intensity can be changed.
 | Name        | Type   | Mandatory | Description                                                                                                                                      |
 |-------------|--------|-------------|--------------------------------------------------------------------------------------------------------------------------------------------------|
 | data        | string | yes         | Data sent when publishing to the topic.                                                                                       |
+| path_state  | string | no          | Path to find the on/off state in the MQTT payload.                                                                              |
+| data_on     | string | no          | Data sent to switch the light on. If absent, `data` is sent with the last non-zero brightness, or 100 %.                          |
+| data_off    | string | no          | Data sent to switch the light off.                                                                                              |
+| path_color_temp | string | no      | Path to find the colour temperature. Enables [colour temperature]({{% relref "hardware/light_color_temperature" %}}).            |
+| data_color_temp | string | no      | Data sent to set the colour temperature, `__##VALUE_COLOR_TEMP##__` being replaced by the value.                                  |
+| color_temp_unit | string | no      | `mired` (default) or `kelvin`.                                                                                                  |
+| color_temp_min, color_temp_max | int | no | Bounds accepted by the light, in the broker's unit.                                                                      |
 
 #### MqttOutputLightRGB
 
@@ -175,3 +182,21 @@ RGB light. Choose a color to be set for this light.
 | path_y           | string | yes         | Path to find the Y (X/Y Color space) value in the MQTT payload.                                                                         |
 | path_x           | string | yes         | Path to find the X (X/Y Color space) value in the MQTT payload.                                                                         |
 | data             | string | yes         | Data sent when publishing the color to the topic.                                                                          |
+| path_state       | string | no          | Path to find the on/off state in the MQTT payload.                                                                                      |
+| data_on          | string | no          | Data sent to switch the light on. Required to switch an RGB light on when changing its colour temperature.                              |
+| data_off         | string | no          | Data sent to switch the light off.                                                                                                      |
+| path_color_temp  | string | no          | Path to find the colour temperature. Enables [colour temperature]({{% relref "hardware/light_color_temperature" %}}).                   |
+| path_color_mode  | string | no          | Path to find the colour or white mode. Default `color_mode`.                                                                            |
+| data_color_temp  | string | no          | Data sent to set the colour temperature, `__##VALUE_COLOR_TEMP##__` being replaced by the value.                                         |
+| color_temp_unit, color_temp_min, color_temp_max | | no | Unit and bounds of the colour temperature, as for the dimmer.                                                                    |
+
+## State at startup: retained messages
+
+Each time Calaos connects to the broker, it receives the **retained** messages of the topics it subscribes to. These messages give the current state of the devices, and Calaos uses them as such:
+
+- **Lights** (`MqttOutputLight`, `MqttOutputLightDimmer`, `MqttOutputLightRGB`): the state read at startup is shown in the interfaces, but **does not trigger rules**. A lamp that was on before a restart does not run the "light turned on" rules again.
+- **Switches and text inputs** (`MqttInputSwitch`, `MqttInputString`): the value is updated without any event or rule. A Zigbee button whose `action` is retained therefore no longer replays at restart. If you depended on the old behaviour, set `retained_events="true"` on the IO.
+
+Other MQTT IO types are unchanged.
+
+For this to work, the broker must hold the state of the devices. With Zigbee, see [Retained state]({{% relref "hardware/zigbee" %}}#retained-state-after-a-restart).

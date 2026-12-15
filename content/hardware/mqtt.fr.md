@@ -162,6 +162,13 @@ Lumière avec contrôle de variation. L'intensité de la lumière peut être mod
 | Nom         | Type   | Obligatoire | Description                                                                                                                                      |
 |-------------|--------|-------------|--------------------------------------------------------------------------------------------------------------------------------------------------|
 | data        | string | oui         | Les données envoyées lors de la publication sur le topic.                                                                                       |
+| path_state  | string | non         | Chemin où trouver l'état allumé/éteint dans le payload MQTT.                                                                                    |
+| data_on     | string | non         | Données envoyées pour allumer la lumière. Sans lui, `data` est envoyé avec la dernière luminosité non nulle, ou 100 %.                           |
+| data_off    | string | non         | Données envoyées pour éteindre la lumière.                                                                                                      |
+| path_color_temp | string | non     | Chemin où trouver la température de couleur. Active la [température de couleur]({{% relref "hardware/light_color_temperature" %}}).              |
+| data_color_temp | string | non     | Données envoyées pour régler la température de couleur, `__##VALUE_COLOR_TEMP##__` étant remplacé par la valeur.                                |
+| color_temp_unit | string | non     | `mired` (par défaut) ou `kelvin`.                                                                                                               |
+| color_temp_min, color_temp_max | int | non | Bornes acceptées par la lumière, dans l'unité du broker.                                                                                |
 
 #### MqttOutputLightRGB
 
@@ -173,3 +180,21 @@ Lumière RGB. Choisissez une couleur à définir pour cette lumière.
 | path_y           | string | oui         | Chemin où trouver la valeur Y (espace couleur X/Y) dans le payload MQTT.                                                                         |
 | path_x           | string | oui         | Chemin où trouver la valeur X (espace couleur X/Y) dans le payload MQTT.                                                                         |
 | data             | string | oui         | Les données envoyées lors de la publication de la couleur sur le topic.                                                                          |
+| path_state       | string | non         | Chemin où trouver l'état allumé/éteint dans le payload MQTT.                                                                             |
+| data_on          | string | non         | Données envoyées pour allumer la lumière. Nécessaire pour allumer une lumière RGB lors d'un changement de température de couleur.        |
+| data_off         | string | non         | Données envoyées pour éteindre la lumière.                                                                                               |
+| path_color_temp  | string | non         | Chemin où trouver la température de couleur. Active la [température de couleur]({{% relref "hardware/light_color_temperature" %}}).     |
+| path_color_mode  | string | non         | Chemin où trouver le mode couleur ou blanc. Défaut `color_mode`.                                                                         |
+| data_color_temp  | string | non         | Données envoyées pour régler la température de couleur, `__##VALUE_COLOR_TEMP##__` étant remplacé par la valeur.                          |
+| color_temp_unit, color_temp_min, color_temp_max | | non | Unité et bornes de la température de couleur, comme pour le dimmer.                                                                  |
+
+## État au démarrage : messages retenus
+
+À chaque connexion au broker, Calaos reçoit les messages **retenus** (*retained*) des topics auxquels il s'abonne. Ces messages donnent l'état courant des périphériques, et Calaos les utilise comme tel :
+
+- **Lumières** (`MqttOutputLight`, `MqttOutputLightDimmer`, `MqttOutputLightRGB`) : l'état lu au démarrage s'affiche dans les interfaces, mais **ne déclenche pas de règles**. Une lampe allumée avant un redémarrage ne rejoue pas les règles « lumière allumée ».
+- **Interrupteurs et entrées texte** (`MqttInputSwitch`, `MqttInputString`) : la valeur est mise à jour sans événement ni règle. Un bouton Zigbee dont l'`action` est retenue ne se rejoue donc plus au redémarrage. Si vous dépendiez de l'ancien comportement, mettez `retained_events="true"` sur l'IO.
+
+Les autres types d'IO MQTT ne changent pas.
+
+Pour que cela fonctionne, le broker doit conserver l'état des périphériques. Avec Zigbee, voir [État retenu]({{% relref "hardware/zigbee" %}}#état-retenu-après-un-redémarrage).
