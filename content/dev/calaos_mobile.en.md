@@ -55,7 +55,7 @@ The interface does not handle the API's raw JSON: the C++ layer translates it in
 | `AudioModel` | Players, playlists, radios |
 | `CameraModel` | Cameras |
 | `EventLogModel` | Event history |
-| `FavoritesModel`, `BookmarkModel` | User shortcuts |
+| `FavoritesModel`, `BookmarkModel` | User shortcuts. In the mobile favourites list, each entry shows its room under the name |
 | `CalaosWidgetModel` | Configurable widgets |
 | `UserInfoModel` | Session |
 | `WeatherInfo` | Weather |

@@ -114,6 +114,21 @@ Après avoir modifié la configuration, redémarrez le service pour appliquer le
 systemctl restart zigbee2mqtt.service
 ```
 
+#### État retenu après un redémarrage
+
+Calaos s'abonne aux topics Zigbee2MQTT sans demander leur état aux périphériques. Pour savoir si une lampe est allumée après un redémarrage de Calaos, il s'appuie sur les messages **retenus** (*retained*) conservés par le broker MQTT, qui n'existent que si Zigbee2MQTT publie avec `retain`.
+
+Sur une **nouvelle installation**, la configuration générée par Calaos OS contient déjà :
+
+```yaml
+device_options:
+  retain: true
+```
+
+Un `configuration.yaml` **existant** n'est jamais modifié. Si votre installation est antérieure à ce changement, ajoutez ces lignes vous-même puis redémarrez Zigbee2MQTT. Sans elles, une lampe allumée peut s'afficher éteinte après un redémarrage.
+
+L'état récupéré ainsi s'affiche mais ne déclenche pas de [règles]({{% relref "calaos_installer/rules" %}}), voir [État au démarrage]({{% relref "hardware/mqtt" %}}#état-au-démarrage--messages-retenus).
+
 ---
 
 ### Utilisation de Zigbee2MQTT via la Page Web

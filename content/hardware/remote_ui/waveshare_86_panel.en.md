@@ -84,6 +84,7 @@ Once the IO is created, open the **Remote UI editor** to design the screen's int
 - Each cell of the grid can hold a **widget**:
   - Calaos widgets: **Light**, **Shutter**, **Scenario**, **Temperature**, etc.
   - **Clock** widget
+  - With firmware 1.3.0 and calaos-server 4.10.0, a **Light** widget shows its colour temperature (for example `70% · 3200 K`) and its detail view offers a temperature slider and Warm / Neutral / Cold presets. On an RGB light, a Color / White switch sends a white colour temperature. See [Colour temperature]({{% relref "hardware/light_color_temperature" %}}).
 - You can create **multiple pages** and navigate between them from the screen
 
 ![Remote UI Editor](/en/hardware/remote_ui/images/remote_ui_editor.png?width=40pc&classes=shadow)

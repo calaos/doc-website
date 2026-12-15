@@ -84,6 +84,7 @@ Une fois l'IO créé, ouvrez l'**éditeur Remote UI** pour concevoir l'interface
 - Chaque cellule de la grille peut recevoir un **widget** :
   - Widgets Calaos : **Lumière**, **Volet**, **Scénario**, **Température**, etc.
   - Widget **Horloge** (Clock)
+  - Avec le firmware 1.3.0 et calaos-server 4.10.0, un widget **Lumière** affiche sa température de couleur (par exemple `70% · 3200 K`) et sa vue détaillée propose un curseur de température et les préréglages Chaud / Neutre / Froid. Sur une lumière RVB, un commutateur Couleur / Blanc envoie une température de couleur blanche. Voir [Température de couleur]({{% relref "hardware/light_color_temperature" %}}).
 - Vous pouvez créer **plusieurs pages** et naviguer entre elles depuis l'écran
 
 ![Éditeur Remote UI](/en/hardware/remote_ui/images/remote_ui_editor.png?width=40pc&classes=shadow)

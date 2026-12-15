@@ -16,7 +16,7 @@ To install Calaos, you will need:
 
 To begin, download Calaos Installer from this address: {{% button href="https://www.calaos.fr/download/stable/calaos_installer/" icon="fas fa-download" %}}Download Calaos Installer{{% /button %}}
 
-This installer is compatible with Windows, Mac, and Linux operating systems. Once downloaded, launch the application.
+This installer is compatible with Windows, Mac, and Linux operating systems. Once downloaded, launch the application. On Windows, use version 4.9.2 or later: some earlier 4.9.x builds could fail to start with a missing DLL error.
 
 [Next Chapter]({{% relref "getting_started/installation" %}})
 
